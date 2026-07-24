@@ -3,120 +3,154 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Budget Tracker</title>
+  <title>SpendWise Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Page Header -->
-  <header id="main-header">
-    <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png" alt="Budget Tracker logo" width="60" class="logo">
-    <h1>My Budget Tracker</h1>
-    <p class="subheading">Track your income and expenses in one place.</p>
-  </header>
+  <div class="dashboard">
 
-  <!-- Collapsible Instructions -->
-  <details id="instructions" class="card">
-    <summary>How to use this tracker</summary>
-    <p>Fill out the "Add Expense" form with a name, amount, and category, then click
-      "Add Expense" to save it. Your saved expenses will appear in the table below
-      under "Your Expenses". (Saving isn't wired up yet - that's coming in Week 7!)</p>
-  </details>
-
-  <!-- Add Expense Section -->
-  <section id="add-expense" class="card add-expense-section">
-    <h2>Add Expense</h2>
-
-    <form id="add-expense-form">
-      <div class="form-group">
-        <label for="expense-name">Expense Name</label>
-        <input type="text" id="expense-name" placeholder="e.g. Groceries">
+    <!-- Sidebar / Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-mark">SW</span>
+        <span class="brand-name">SpendWise</span>
       </div>
 
-      <div class="form-group">
-        <label for="expense-amount">Amount</label>
-        <input type="number" id="expense-amount" placeholder="e.g. 25.00">
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active">
+          <span class="nav-icon">📊</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">💳</span>
+          <span>Transactions</span>
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">📁</span>
+          <span>Categories</span>
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">🎯</span>
+          <span>Budgets</span>
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">📈</span>
+          <span>Reports</span>
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">⚙️</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>Signed in as</p>
+        <strong>Amara K.</strong>
+      </div>
+    </aside>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <h1>Welcome back, Amara</h1>
+        <p>Here's how your spending looks this month.</p>
       </div>
 
-      <div class="form-group">
-        <label for="expense-category">Category</label>
-        <select id="expense-category">
-          <option value="" disabled selected>Choose a category</option>
-          <option value="food">Food</option>
-          <option value="transport">Transport</option>
-          <option value="rent">Rent</option>
-          <option value="entertainment">Entertainment</option>
-          <option value="other">Other</option>
-        </select>
+      <div class="header-right">
+        <div class="header-stat">
+          <span class="stat-label">Total Spent</span>
+          <span class="stat-value">$2,340.50</span>
+        </div>
+        <div class="header-avatar" aria-label="User avatar">AK</div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main class="main-content">
+
+      <div class="card-grid">
+
+        <article class="dash-card" tabindex="0">
+          <div class="card-top">
+            <span class="card-icon food">🍔</span>
+            <span class="card-tag">Food</span>
+          </div>
+          <p class="card-amount">$420.00</p>
+          <p class="card-meta">of $500 budget</p>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 84%;"></div>
+          </div>
+        </article>
+
+        <article class="dash-card" tabindex="0">
+          <div class="card-top">
+            <span class="card-icon transport">🚌</span>
+            <span class="card-tag">Transport</span>
+          </div>
+          <p class="card-amount">$180.00</p>
+          <p class="card-meta">of $250 budget</p>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 72%;"></div>
+          </div>
+        </article>
+
+        <article class="dash-card" tabindex="0">
+          <div class="card-top">
+            <span class="card-icon rent">🏠</span>
+            <span class="card-tag">Rent</span>
+          </div>
+          <p class="card-amount">$950.00</p>
+          <p class="card-meta">of $950 budget</p>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 100%;"></div>
+          </div>
+        </article>
+
+        <article class="dash-card" tabindex="0">
+          <div class="card-top">
+            <span class="card-icon entertainment">🎬</span>
+            <span class="card-tag">Entertainment</span>
+          </div>
+          <p class="card-amount">$95.50</p>
+          <p class="card-meta">of $150 budget</p>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 64%;"></div>
+          </div>
+        </article>
+
+        <article class="dash-card" tabindex="0">
+          <div class="card-top">
+            <span class="card-icon savings">💰</span>
+            <span class="card-tag">Savings</span>
+          </div>
+          <p class="card-amount">$500.00</p>
+          <p class="card-meta">of $500 goal</p>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 100%;"></div>
+          </div>
+        </article>
+
+        <article class="dash-card" tabindex="0">
+          <div class="card-top">
+            <span class="card-icon utilities">💡</span>
+            <span class="card-tag">Utilities</span>
+          </div>
+          <p class="card-amount">$195.00</p>
+          <p class="card-meta">of $220 budget</p>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 89%;"></div>
+          </div>
+        </article>
+
       </div>
 
-      <div class="form-group">
-        <label for="expense-date">Date</label>
-        <input type="date" id="expense-date">
-      </div>
+    </main>
 
-      <button type="button" id="add-expense-btn">Add Expense</button>
-    </form>
-  </section>
-
-  <!-- Budgeting Tip Video -->
-  <section id="budget-video" class="card">
-    <h2>Budgeting Tip</h2>
-    <iframe width="400" height="225"
-      src="https://www.youtube.com/embed/sVKQn2I4HDM"
-      title="Budgeting tips video"
-      frameborder="0"
-      allowfullscreen>
-    </iframe>
-  </section>
-
-  <!-- Your Expenses Section -->
-  <section id="your-expenses" class="card expenses-section">
-    <h2>Your Expenses</h2>
-
-    <table id="expense-table">
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Amount</th>
-          <th>Category</th>
-          <th>Date</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Groceries</td>
-          <td>$45.20</td>
-          <td>Food</td>
-          <td>2026-07-01</td>
-        </tr>
-        <tr>
-          <td>Bus Pass</td>
-          <td>$60.00</td>
-          <td>Transport</td>
-          <td>2026-07-03</td>
-        </tr>
-        <tr>
-          <td>Apartment Rent</td>
-          <td>$950.00</td>
-          <td>Rent</td>
-          <td>2026-07-05</td>
-        </tr>
-        <tr>
-          <td>Movie Night</td>
-          <td>$18.50</td>
-          <td>Entertainment</td>
-          <td>2026-07-10</td>
-        </tr>
-        <tr>
-          <td>Phone Case</td>
-          <td>$12.99</td>
-          <td>Other</td>
-          <td>2026-07-14</td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
+  </div>
 
 </body>
 </html>
