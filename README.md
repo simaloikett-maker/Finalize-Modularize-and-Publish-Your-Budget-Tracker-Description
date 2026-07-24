@@ -1,0 +1,74 @@
+SpendWise Dashboard Shell
+
+A static, responsive dashboard layout built as the visual foundation for the SpendWise capstone project. This phase focuses purely on structure and styling — no JavaScript or data logic yet — using modern CSS layout techniques (Grid + Flexbox), a custom theme defined with CSS variables, and a mobile-friendly responsive breakpoint.
+
+What's in this repo
+index.html — the dashboard markup (sidebar, header, and category cards)
+style.css — all styling: layout, theme, typography, responsiveness, and interactions
+README.md — this file
+How the layout is built
+1. Overall page layout — CSS Grid
+
+The .dashboard container uses display: grid with named grid areas:
+
+css
+grid-template-columns: var(--sidebar-width) 1fr;
+grid-template-rows: auto 1fr;
+grid-template-areas:
+  "sidebar header"
+  "sidebar main";
+
+This creates a classic dashboard skeleton: a fixed-width sidebar running down the full height of the page, a header across the top of the content area, and a main content region below it. No absolute positioning is used anywhere in the layout.
+
+2. Sidebar / Navigation
+
+The sidebar (.sidebar) is a flex column (display: flex; flex-direction: column) containing:
+
+A brand mark/logo at the top
+A nav of six links (Dashboard, Transactions, Categories, Budgets, Reports, Settings), each itself a flex row pairing an icon with a label
+A footer showing the signed-in user
+
+Flexbox handles the vertical stacking of these three sections and the horizontal alignment of the icon + text inside each nav link.
+
+3. Header
+
+The .header is a flex row (justify-content: space-between) splitting a greeting/ subtitle on the left from a "total spent" stat and a user avatar on the right — everything vertically centered with align-items: center.
+
+4. Category cards
+
+.card-grid uses CSS Grid (repeat(auto-fit, minmax(220px, 1fr))) so the six cards (Food, Transport, Rent, Entertainment, Savings, Utilities) reflow automatically as the viewport shrinks, without a hardcoded column count. Each individual .dash-card is a flex column internally, arranging its icon/tag row, dollar amount, meta text, and a progress bar in a clean vertical stack.
+
+5. Theme via CSS custom properties
+
+All colors, fonts, spacing, and radii are defined once on :root and reused everywhere, so the whole palette can be changed by editing a handful of variables:
+
+css
+--color-brand: #2f6f4e;       /* primary brand green */
+--color-accent: #e8a33d;      /* amber accent */
+--color-surface: #ffffff;     /* card/header background */
+--color-bg: #f4f5f7;          /* page background */
+--color-text-primary: #1f2a44;
+--color-text-secondary: #6b7280;
+
+Typography pairs Poppins (headings, nav labels, stat values — loaded from Google Fonts) with Inter (body copy) for a clear visual hierarchy.
+
+6. Responsive behavior
+
+A single media query at 768px collapses the layout for mobile:
+
+The grid drops from two columns to one, stacking sidebar → header → main
+The sidebar switches from a vertical flex column to a horizontal, scrollable flex row (icon-only nav), and its footer is hidden to save space
+The header stacks its two halves instead of sitting side by side
+The card grid becomes a single column
+
+This was verified using Chrome DevTools' Device Toolbar at common mobile widths (375px, 414px) as well as at exactly 768px and just above it.
+
+7. Micro-interactions
+
+Each .dash-card has tabindex="0" so it's keyboard-focusable, and gets:
+
+A :hover state that lifts the card (translateY(-4px)) and deepens its shadow
+A :focus-visible state that applies the same lift plus a visible focus ring in the brand color, so keyboard users get the same feedback as mouse users
+Notes
+This is a visual shell only — no data is calculated and no interactivity beyond hover/focus is wired up. Static, realistic figures are hardcoded directly into the HTML for now.
+This shell is intended to become the container for the earlier Budget Tracker functionality (the Add Expense form and expense table built in previous weeks) as the capstone project progresses.
