@@ -17,7 +17,8 @@ h2 {
   margin-top: 0;
 }
 
-input {
+input,
+select {
   display: block;
   width: 100%;
   padding: 8px;
@@ -25,6 +26,22 @@ input {
   border: 1px solid #ccc;
   border-radius: 4px;
   box-sizing: border-box;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+/* Pseudo-class: focus state, with a friendly color palette */
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #2f6f4e;
+  box-shadow: 0 0 0 3px rgba(47, 111, 78, 0.2);
+  background-color: #f6fdf9;
+}
+
+/* Negation pseudo-class: style every input EXCEPT the date picker differently */
+input:not([type="date"]) {
+  background-color: #fff;
 }
 
 button {
@@ -39,6 +56,10 @@ button {
 
 button:hover {
   background-color: #234f38;
+}
+
+#add-expense-btn {
+  cursor: pointer;
 }
 
 /* ---------- ID selector ---------- */
@@ -63,6 +84,24 @@ button:hover {
   border-radius: 6px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   max-width: 400px;
+}
+
+/* The expenses table and the video need more horizontal room than a form does */
+.expenses-section,
+#budget-video {
+  max-width: 600px;
+}
+
+.logo {
+  display: block;
+  margin: 0 auto 10px;
+}
+
+/* Direct child selector: only .form-group divs that are direct
+   children of the form (not nested deeper) get this spacing */
+#add-expense-form > .form-group {
+  padding-bottom: 4px;
+  border-bottom: 1px solid #eee;
 }
 
 .form-group {
@@ -97,4 +136,62 @@ button:hover {
 #your-expenses {
   border-left: 5px solid #a3a3d6;
   background-color: #f9f9ff;
+}
+
+/* ---------- Expense table styling ---------- */
+
+#expense-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Descendant selector: any td that lives inside .expenses-section,
+   no matter how deeply nested */
+.expenses-section td {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+}
+
+#expense-table th {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  background-color: #2f6f4e;
+  color: white;
+  text-align: left;
+}
+
+/* Pseudo-class based on position: alternating row colors */
+#expense-table tbody tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+/* Pseudo-class based on position: highlight the very first row */
+#expense-table tbody tr:first-child {
+  font-weight: bold;
+}
+
+/* Hover state: subtle highlight as the mouse moves over a row */
+#expense-table tbody tr:hover {
+  background-color: #dcefe3;
+}
+
+/* ---------- Collapsible instructions ---------- */
+
+#instructions summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #2f6f4e;
+}
+
+#instructions p {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #555;
+}
+
+/* ---------- Video section ---------- */
+
+#budget-video iframe {
+  max-width: 100%;
+  border-radius: 4px;
 }
