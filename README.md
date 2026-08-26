@@ -2,6 +2,8 @@
 
 A polished, responsive budget tracker built with semantic HTML, custom CSS, Bootstrap 5.3, and native ES Modules. Users can add expenses, see them rendered dynamically in the table, and watch the total update immediately without a page refresh.
 
+The `spendwise-api/` folder contains the Week 8 Django REST API backend. Set `window.SPENDWISE_API_URL` in the browser before loading `script.js` when the API is deployed away from `http://127.0.0.1:8000/api`.
+
 Live project: https://simaloikett-maker.github.io/expense-tracker-/
 
 What's in this repo
@@ -73,12 +75,7 @@ A :hover state that lifts the card (translateY(-4px)) and deepens its shadow
 A :focus-visible state that applies the same lift plus a visible focus ring in the brand color, so keyboard users get the same feedback as mouse users
 ## Completed Feature Set
 
-- Native ES Module imports and exports in `budget.js`
-- Dynamic expense rendering with DOM-safe `textContent` updates
-- Total calculation using `reduce()` and two-decimal currency formatting
-- Bootstrap CDN grid, form controls, responsive table wrapper, and button utility classes
-- Custom SpendWise visual system preserved around Bootstrap's utility layer
-- Keyboard focus states and responsive layouts for desktop, tablet, and mobile
+spendwise-api/ — authenticated Django REST API backend
 
 ## Run Locally
 

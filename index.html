@@ -73,6 +73,16 @@
     <!-- Main Dashboard Content -->
     <main class="main-content">
 
+      <section class="login-section" id="loginSection">
+        <h2>Sign in to SpendWise</h2>
+        <form id="loginForm" class="row g-3">
+          <div class="col-12 col-md-5"><label for="username">Username</label><input class="form-control" id="username" required autocomplete="username"></div>
+          <div class="col-12 col-md-5"><label for="password">Password</label><input class="form-control" id="password" type="password" required autocomplete="current-password"></div>
+          <div class="col-12 col-md-2 d-flex align-items-end"><button class="btn btn-primary w-100" type="submit">Log in</button></div>
+        </form>
+        <p id="loginMessage" class="form-message" aria-live="polite"></p>
+      </section>
+
       <div class="card-grid">
 
         <article class="dash-card" tabindex="0">
@@ -211,55 +221,7 @@
   </div>
 
   <!-- JavaScript for Expense Tracker Functionality -->
-  <script type="module">
-    import { calculateTotal, renderExpenses } from "./budget.js";
-
-    // =====================================================
-    // PART 1: Array of Expense Objects
-    // =====================================================
-    let expenses = [
-      { name: "Groceries", amount: 65.50, category: "Food" },
-      { name: "Bus Pass", amount: 50.00, category: "Transport" },
-      { name: "Monthly Rent", amount: 950.00, category: "Rent" },
-      { name: "Movie Tickets", amount: 30.00, category: "Entertainment" },
-      { name: "Electric Bill", amount: 125.00, category: "Utilities" }
-    ];
-
-    document.getElementById("expenseForm").addEventListener("submit", function(event) {
-      event.preventDefault();
-      
-      // Read form input values
-      const nameInput = document.getElementById("expenseName");
-      const amountInput = document.getElementById("expenseAmount");
-      const categoryInput = document.getElementById("expenseCategory");
-      
-      // Validate inputs
-      if (!nameInput.value.trim() || !amountInput.value || !categoryInput.value) {
-        alert("Please fill in all fields");
-        return;
-      }
-      
-      // Create new expense object
-      const newExpense = {
-        name: nameInput.value.trim(),
-        amount: parseFloat(amountInput.value),
-        category: categoryInput.value
-      };
-      
-      // Add new object to expenses array
-      expenses.push(newExpense);
-      
-      // Clear form inputs
-      nameInput.value = "";
-      amountInput.value = "";
-      categoryInput.value = "";
-      
-      // Re-render the table (without page refresh)
-      renderExpenses(expenses);
-    });
-
-    renderExpenses(expenses);
-  </script>
+  <script type="module" src="./script.js?v=1"></script>
 
 </body>
 </html>

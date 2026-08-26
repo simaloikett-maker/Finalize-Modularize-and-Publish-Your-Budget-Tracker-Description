@@ -245,6 +245,40 @@ a {
   padding: var(--space-lg);
 }
 
+.login-section {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.login-section.is-authenticated form {
+  display: none;
+}
+
+.login-section h2 {
+  font-size: 1.1rem;
+  margin-bottom: var(--space-sm);
+}
+
+.login-section label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.form-message {
+  color: var(--color-brand-dark);
+  font-size: 0.9rem;
+  margin-top: var(--space-sm);
+}
+
+.form-message.is-error {
+  color: #b42318;
+}
+
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
