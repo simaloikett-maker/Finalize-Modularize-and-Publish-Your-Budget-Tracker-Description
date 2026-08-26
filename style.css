@@ -68,14 +68,17 @@ a {
 
 .sidebar {
   grid-area: sidebar;
+  min-width: 0;
 }
 
 .header {
   grid-area: header;
+  min-width: 0;
 }
 
 .main-content {
   grid-area: main;
+  min-width: 0;
 }
 
 /* =====================================================
@@ -408,9 +411,8 @@ a {
 }
 
 .expense-form {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: var(--space-md);
+  display: flex !important;
+  flex-wrap: wrap;
   align-items: end;
 }
 
@@ -569,7 +571,7 @@ a {
 
 @media (max-width: 768px) {
   .expense-form {
-    grid-template-columns: 1fr;
+    display: flex;
   }
 
   .btn-primary {

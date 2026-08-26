@@ -1,11 +1,13 @@
-SpendWise Dashboard Shell
+# SpendWise Budget Tracker
 
-A static, responsive dashboard layout built as the visual foundation for the SpendWise capstone project. This phase focuses purely on structure and styling — no JavaScript or data logic yet — using modern CSS layout techniques (Grid + Flexbox), a custom theme defined with CSS variables, and a mobile-friendly responsive breakpoint.
+A polished, responsive budget tracker built with semantic HTML, custom CSS, Bootstrap 5.3, and native ES Modules. Users can add expenses, see them rendered dynamically in the table, and watch the total update immediately without a page refresh.
+
+Live project: https://simaloikett-maker.github.io/expense-tracker-/
 
 What's in this repo
-index.html — the dashboard markup (sidebar, header, and category cards)
-style.css — all styling: layout, theme, typography, responsiveness, and interactions
-README.md — this file
+index.html — dashboard markup and the application event handler
+budget.js — exported `calculateTotal()` and `renderExpenses()` module functions
+style.css — custom layout, theme, typography, responsiveness, and interactions
 How the layout is built
 1. Overall page layout — CSS Grid
 
@@ -69,6 +71,31 @@ Each .dash-card has tabindex="0" so it's keyboard-focusable, and gets:
 
 A :hover state that lifts the card (translateY(-4px)) and deepens its shadow
 A :focus-visible state that applies the same lift plus a visible focus ring in the brand color, so keyboard users get the same feedback as mouse users
-Notes
-This is a visual shell only — no data is calculated and no interactivity beyond hover/focus is wired up. Static, realistic figures are hardcoded directly into the HTML for now.
-This shell is intended to become the container for the earlier Budget Tracker functionality (the Add Expense form and expense table built in previous weeks) as the capstone project progresses.
+## Completed Feature Set
+
+- Native ES Module imports and exports in `budget.js`
+- Dynamic expense rendering with DOM-safe `textContent` updates
+- Total calculation using `reduce()` and two-decimal currency formatting
+- Bootstrap CDN grid, form controls, responsive table wrapper, and button utility classes
+- Custom SpendWise visual system preserved around Bootstrap's utility layer
+- Keyboard focus states and responsive layouts for desktop, tablet, and mobile
+
+## Run Locally
+
+Because browsers restrict ES Module imports from `file://` URLs, serve the folder with any static server, for example:
+
+```bash
+python -m http.server 8000
+```
+
+Open http://localhost:8000. GitHub Pages serves the same static files automatically.
+
+## Publish
+
+```bash
+git add index.html budget.js style.css README.md
+git commit -m "Modularize and polish budget tracker"
+git push origin main
+```
+
+GitHub Pages should be configured in repository Settings > Pages with the `main` branch and root folder as the source.
